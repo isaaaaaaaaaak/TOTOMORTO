@@ -84,95 +84,95 @@
   <!-- Toast non bloccanti -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-6">
 
-    <!-- INTESTAZIONE: Card Titolo centrato + Legenda Punteggi in alto a destra -->
-    <header class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-      <div class="xl:col-span-7 bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-6 sm:p-10 flex items-center justify-center text-center min-h-[160px]">
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-purple-200">
+    <!-- INTESTAZIONE -->
+    <header class="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+      <div class="xl:col-span-7 bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-5 sm:p-10 flex items-center justify-center text-center min-h-[110px] sm:min-h-[160px]">
+        <h1 class="text-2xl sm:text-5xl font-black tracking-tight text-purple-200">
           Totomorto 2027
         </h1>
       </div>
 
-      <aside class="xl:col-span-5 bg-gradient-to-br from-[#140f29] via-[#1b1438] to-[#2a1354] text-purple-50 rounded-2xl shadow-lg shadow-purple-950/40 p-5 sm:p-6 border border-[#3b2678] flex flex-col justify-between">
+      <aside class="xl:col-span-5 bg-gradient-to-br from-[#140f29] via-[#1b1438] to-[#2a1354] text-purple-50 rounded-2xl shadow-lg shadow-purple-950/40 p-4 sm:p-6 border border-[#3b2678] flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-3.5">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-purple-300 flex items-center gap-2">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-purple-300 flex items-center gap-2">
               <span>📋</span> Legenda Punteggi
             </h2>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200">
+            <span class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200">
               Capitano + Plein
             </span>
           </div>
 
           <ul class="space-y-1.5 text-xs sm:text-sm">
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">🏅 Morte del personaggio</div>
-                <div class="text-xs text-purple-200/75 leading-snug">Conferma della Morte del personaggio scelto.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">Conferma della morte del personaggio scelto.</div>
               </div>
               <span class="font-extrabold text-emerald-300 shrink-0">+3 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">©️ Capitano (se muore)</div>
-                <div class="text-xs text-purple-200/75 leading-snug">1 capitano per giocatore: bonus extra solo se muore.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">1 capitano per giocatore: bonus extra solo se muore.</div>
               </div>
               <span class="font-extrabold text-yellow-300 shrink-0">+3 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">🗓️ Quadrimestre esatto</div>
-                <div class="text-xs text-purple-200/75 leading-snug">Muore nel quadrimestre stabilito (gen-apr, mag-ago, set-dic).</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">Muore nel quadrimestre stabilito (gen-apr, mag-ago, set-dic).</div>
               </div>
               <span class="font-extrabold text-sky-300 shrink-0">+2 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">🎯 Mese esatto</div>
-                <div class="text-xs text-purple-200/75 leading-snug">Muore esattamente nel mese stabilito dal giocatore.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">Muore esattamente nel mese stabilito dal giocatore.</div>
               </div>
               <span class="font-extrabold text-amber-300 shrink-0">+5 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">💡 Motivo / causa esatta</div>
-                <div class="text-xs text-purple-200/75 leading-snug">Indovini la causa o il motivo della morte.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">Indovini la causa o il motivo della morte.</div>
               </div>
               <span class="font-extrabold text-fuchsia-300 shrink-0">+5 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">🎂 Fattore età (solo se muore)</div>
-                <div class="text-xs text-purple-200/75 leading-snug">0–50: +2 · 51–65: +1,5 · 65–80: +1 · 80+: +0,5.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">0–50: +2 · 51–65: +1,5 · 65–80: +1 · 80+: +0,5.</div>
               </div>
               <span class="font-extrabold text-violet-300 shrink-0">età</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-purple-50 font-semibold">🩺 Nessuna malattia (se muore)</div>
-                <div class="text-xs text-purple-200/75 leading-snug">Se spuntato e il personaggio muore, bonus automatico.</div>
+                <div class="text-[11px] sm:text-xs text-purple-200/75 leading-snug">Se spuntato e il personaggio muore, bonus automatico.</div>
               </div>
               <span class="font-extrabold text-teal-300 shrink-0">+1 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-indigo-950/55 border border-indigo-400/35 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-indigo-950/55 border border-indigo-400/35 rounded-xl px-3 py-2">
               <div class="min-w-0">
-                <div class="text-indigo-100 font-semibold">👑 Plein (tutti i personaggi Muoiono)</div>
-                <div class="text-xs text-indigo-200/80 leading-snug">Bonus giocatore se muoiono tutte e 5 le categorie.</div>
+                <div class="text-indigo-100 font-semibold">👑 Plein (tutti i personaggi muoiono)</div>
+                <div class="text-[11px] sm:text-xs text-indigo-200/80 leading-snug">Bonus giocatore se muoiono tutte e 5 le categorie.</div>
               </div>
               <span class="font-extrabold text-indigo-300 shrink-0">+5 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-amber-950/45 border border-amber-500/35 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-amber-950/45 border border-amber-500/35 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-amber-100 font-semibold">🔄 Cambio in corsa</div>
-                <div class="text-xs text-amber-200/80 leading-snug">Penalità per ogni sostituzione di personaggio.</div>
+                <div class="text-[11px] sm:text-xs text-amber-200/80 leading-snug">Penalità per ogni sostituzione di personaggio.</div>
               </div>
               <span class="font-extrabold text-amber-300 shrink-0">-1 pt</span>
             </li>
-            <li class="flex items-start justify-between gap-3 bg-rose-950/55 border border-rose-500/35 rounded-xl px-3.5 py-2">
+            <li class="flex items-start justify-between gap-3 bg-rose-950/55 border border-rose-500/35 rounded-xl px-3 py-2">
               <div class="min-w-0">
                 <div class="text-rose-100 font-semibold">❌ Fine anno non morto</div>
-                <div class="text-xs text-rose-200/80 leading-snug">Penalità se a fine 2027 il personaggio non è morto.</div>
+                <div class="text-[11px] sm:text-xs text-rose-200/80 leading-snug">Penalità se a fine 2027 il personaggio non è morto.</div>
               </div>
               <span class="font-extrabold text-rose-300 shrink-0">-2 pt</span>
             </li>
@@ -182,7 +182,7 @@
     </header>
 
     <!-- CLASSIFICA LIVE, GESTIONE GIOCATORI & AZIONI -->
-    <section class="bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-4 sm:p-5 space-y-4">
+    <section class="bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-3.5 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xs font-bold uppercase tracking-wider text-purple-300">
           Classifica Live
@@ -192,16 +192,16 @@
         </span>
       </div>
 
-      <div id="leaderboardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+      <div id="leaderboardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"></div>
 
       <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#2e2159]">
-        <form id="addPlayerForm" class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+        <form id="addPlayerForm" class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
           <input
             type="text"
             id="newPlayerInput"
             maxlength="30"
             placeholder="Nome nuovo giocatore (es. Luca)..."
-            class="flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl bg-[#0e0a1f] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
+            class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-[#0e0a1f] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
           />
           <input
             type="color"
@@ -213,41 +213,41 @@
           />
           <button
             type="submit"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer"
           >
-            <span>➕</span> Aggiungi giocatore
+            <span>➕</span> Aggiungi
           </button>
         </form>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <select
             id="removePlayerSelect"
             aria-label="Seleziona giocatore da rimuovere"
-            class="px-3 py-2.5 rounded-xl bg-[#0e0a1f] border border-rose-700/60 text-sm text-rose-100 focus:outline-none focus:border-rose-400"
+            class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-[#0e0a1f] border border-rose-700/60 text-sm text-rose-100 focus:outline-none focus:border-rose-400"
           ></select>
           <button
             type="button"
             id="removePlayerBtn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-950/85 hover:bg-rose-900 active:scale-[0.99] text-rose-100 text-sm font-semibold border border-rose-700/70 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-950/85 hover:bg-rose-900 active:scale-[0.99] text-rose-100 text-sm font-semibold border border-rose-700/70 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >
-            <span>➖</span> Rimuovi giocatore
+            <span>➖</span> Rimuovi
           </button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#2e2159]">
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2e2159]">
         <button
           type="button"
           id="applyYearEndPenaltyBtn"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-[0.99] text-white text-sm font-semibold transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
         >
-          <span>📉</span> Applica -2 ai non Morti
+          <span>📉</span> Applica -2 ai non morti
         </button>
 
         <button
           type="button"
           id="clearYearEndPenaltyBtn"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b1438] hover:bg-[#261b4d] active:scale-[0.99] text-purple-100 text-sm font-semibold border border-[#3b2678] transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1b1438] hover:bg-[#261b4d] active:scale-[0.99] text-purple-100 text-xs sm:text-sm font-semibold border border-[#3b2678] transition cursor-pointer"
         >
           <span>↩️</span> Rimuovi penalità
         </button>
@@ -255,7 +255,7 @@
         <button
           type="button"
           id="resetBtn"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/85 active:scale-[0.99] text-rose-200 text-sm font-semibold border border-rose-700/60 transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-950/75 hover:bg-rose-900/85 active:scale-[0.99] text-rose-200 text-xs sm:text-sm font-semibold border border-rose-700/60 transition cursor-pointer"
         >
           <span>🗑️</span> Reset
         </button>
@@ -265,7 +265,7 @@
     <!-- TABELLA PRINCIPALE TOTOTOUR -->
     <section class="bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 overflow-hidden">
       <div class="table-scroll overflow-x-auto">
-        <table id="tototourTable" class="w-full min-w-[780px] border-collapse text-left">
+        <table id="tototourTable" class="w-full border-collapse text-left">
           <thead id="tototourHead"></thead>
           <tbody id="tototourBody" class="divide-y divide-[#2e2159]"></tbody>
         </table>
@@ -276,12 +276,12 @@
   <!-- MODALE DETTAGLI CASELLA -->
   <div
     id="bonusModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090714]/80 p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090714]/80 p-3 sm:p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="bg-[#140f29] rounded-2xl border border-[#3b2678] shadow-2xl max-w-lg w-full p-6 animate-pop text-purple-50 max-h-[92vh] overflow-y-auto">
+    <div class="bg-[#140f29] rounded-2xl border border-[#3b2678] shadow-2xl max-w-lg w-full p-4 sm:p-6 animate-pop text-purple-50 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
           <span id="modalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/50 mb-1.5">
@@ -372,7 +372,7 @@
           <input
             type="text"
             id="modalReasonInput"
-            placeholder="Motivo della vittoria"
+            placeholder="Motivo della morte"
             class="w-full px-3 py-2 rounded-lg bg-[#140f29] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
           />
         </div>
@@ -465,7 +465,7 @@
             <input type="checkbox" id="modalLostCheck" class="w-5 h-5 accent-rose-500 rounded cursor-pointer" />
             <div>
               <div class="text-sm font-bold text-rose-100">Fine anno non morto</div>
-              <div class="text-xs text-rose-300/80">Penalità -2 pt (esclude la Morte)</div>
+              <div class="text-xs text-rose-300/80">Penalità -2 pt (esclude la morte)</div>
             </div>
           </div>
           <span class="text-sm font-extrabold text-rose-300">-2 pt</span>
@@ -558,11 +558,11 @@
       ];
 
       const CATEGORIES = [
-        { id: 'spettacolo', label: 'Personaggi dello Spettacolo', icon: '🎬' },
-        { id: 'sportivi',   label: 'Sportivi',                    icon: '🏅' },
-        { id: 'politici',   label: 'Politici',                    icon: '🏛️' },
-        { id: 'cantanti',   label: 'Cantanti/Musicisti',          icon: '🎤' },
-        { id: 'extra',      label: 'Extra',                       icon: '✨' }
+        { id: 'spettacolo', label: 'Personaggi dello Spettacolo', shortLabel: 'Spettacolo', icon: '🎬' },
+        { id: 'sportivi',   label: 'Sportivi',                    shortLabel: 'Sportivi',   icon: '🏅' },
+        { id: 'politici',   label: 'Politici',                    shortLabel: 'Politici',   icon: '🏛️' },
+        { id: 'cantanti',   label: 'Cantanti/Musicisti',          shortLabel: 'Cantanti',   icon: '🎤' },
+        { id: 'extra',      label: 'Extra',                       shortLabel: 'Extra',      icon: '✨' }
       ];
 
       const MONTHS = [
@@ -859,7 +859,7 @@
         const totalSlots = state.players.length * CATEGORIES.length;
 
         document.getElementById('progressSummary').textContent =
-          `${totalWins} / ${totalSlots} vittorie · ${totalLosses} non vinti · ${totalSwaps} cambi`;
+          `${totalWins} / ${totalSlots} morti · ${totalLosses} non morti · ${totalSwaps} cambi`;
 
         const grid = document.getElementById('leaderboardGrid');
         grid.innerHTML = '';
@@ -871,7 +871,7 @@
           const rankLabel = isLeader ? '👑' : `${idx + 1}°`;
 
           const card = document.createElement('div');
-          card.className = `rounded-xl border p-3.5 flex items-center justify-between gap-3 ${
+          card.className = `rounded-xl border p-3 flex items-center justify-between gap-3 ${
             isLeader
               ? 'bg-gradient-to-r from-purple-900/75 to-fuchsia-950/75 ring-2 ring-purple-400/30'
               : 'bg-[#0e0a1f]'
@@ -879,20 +879,20 @@
           card.style.borderColor = isLeader ? player.colorHex : `${player.colorHex}66`;
 
           card.innerHTML = `
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-lg shrink-0">${rankLabel}</span>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-base sm:text-lg shrink-0">${rankLabel}</span>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background-color:${escapeAttr(player.colorHex)}"></span>
-                  <span class="font-extrabold text-purple-50 truncate">${escapeHtml(player.name)}</span>
+                  <span class="font-extrabold text-sm sm:text-base text-purple-50 truncate">${escapeHtml(player.name)}</span>
                 </div>
-                <div class="text-[11px] text-purple-300/70 font-medium">
-                  ${player.wins}/${CATEGORIES.length} vittorie · ${player.losses} -2 · ${player.swaps} cambi${player.fullSweep ? ' · +5 PLEIN' : ''}
+                <div class="text-[11px] text-purple-300/70 font-medium truncate">
+                  ${player.wins}/${CATEGORIES.length} morti · ${player.losses} -2 · ${player.swaps} cambi${player.fullSweep ? ' · +5 PLEIN' : ''}
                 </div>
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div class="text-xl font-black ${player.total < 0 ? 'text-rose-300' : 'text-purple-100'}">${formatPoints(player.total)}</div>
+              <div class="text-lg sm:text-xl font-black ${player.total < 0 ? 'text-rose-300' : 'text-purple-100'}">${formatPoints(player.total)}</div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300/60">punti</div>
             </div>
           `;
@@ -910,24 +910,27 @@
         const tbody = document.getElementById('tototourBody');
         const table = document.getElementById('tototourTable');
 
-        table.style.minWidth = `${240 + state.players.length * 290}px`;
+        const isMobile = window.innerWidth < 640;
+        const catColW = isMobile ? 88 : 240;
+        const playerColW = isMobile ? 225 : 290;
+        table.style.minWidth = `${catColW + state.players.length * playerColW}px`;
 
         const headRow = document.createElement('tr');
         headRow.className = 'bg-[#1b1438] border-b-2 border-[#3b2678]';
 
         const catTh = document.createElement('th');
-        catTh.className = 'w-60 px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-purple-300 border-r-2 border-[#3b2678] sticky left-0 bg-[#1b1438] z-20';
-        catTh.textContent = 'Categorie';
+        catTh.className = 'w-[88px] sm:w-60 px-2 sm:px-5 py-3 sm:py-4 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-purple-300 border-r-2 border-[#3b2678] sticky left-0 bg-[#1b1438] z-20';
+        catTh.textContent = isMobile ? 'Cat.' : 'Categorie';
         headRow.appendChild(catTh);
 
         state.players.forEach((player) => {
           const scoreInfo = calculatePlayerScore(player);
           const th = document.createElement('th');
-          th.className = 'px-4 py-3.5 text-center border-r-2 border-[#3b2678] last:border-r-0 min-w-[280px]';
+          th.className = 'px-2.5 sm:px-4 py-3 sm:py-3.5 text-center border-r-2 border-[#3b2678] last:border-r-0 min-w-[220px] sm:min-w-[280px]';
           th.style.boxShadow = `inset 0 4px 0 0 ${player.colorHex}`;
 
           th.innerHTML = `
-            <div class="flex flex-col items-center gap-2">
+            <div class="flex flex-col items-center gap-1.5 sm:gap-2">
               <div class="flex items-center gap-1.5 w-full max-w-[255px]">
                 <input
                   type="color"
@@ -943,7 +946,7 @@
                   value="${escapeAttr(player.name)}"
                   placeholder="Nome partecipante"
                   aria-label="Nome partecipante"
-                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#0e0a1f] border border-[#3b2678] text-sm font-extrabold text-purple-50 text-center focus:outline-none focus:border-purple-400"
+                  class="flex-1 min-w-0 px-2 py-1.5 rounded-lg bg-[#0e0a1f] border border-[#3b2678] text-xs sm:text-sm font-extrabold text-purple-50 text-center focus:outline-none focus:border-purple-400"
                 />
                 ${
                   state.players.length > 1
@@ -952,14 +955,14 @@
                         data-remove-player-id="${player.id}"
                         title="Rimuovi giocatore"
                         aria-label="Rimuovi giocatore"
-                        class="px-2 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-700/60 text-xs font-bold transition cursor-pointer"
+                        class="px-2 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-700/60 text-xs font-bold transition cursor-pointer shrink-0"
                       >✕</button>`
                     : ''
                 }
               </div>
               <span
                 id="headerScore-${player.id}"
-                class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-200 border"
+                class="text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-200 border"
                 style="border-color:${escapeAttr(player.colorHex)}88"
               >
                 ${formatPoints(scoreInfo.total)} pt${scoreInfo.fullSweep ? ' · PLEIN +5' : ''}
@@ -980,13 +983,16 @@
 
           const th = document.createElement('th');
           th.scope = 'row';
-          th.className = 'px-5 py-4 align-top border-r-2 border-[#3b2678] sticky left-0 z-10 bg-inherit';
+          th.className = 'w-[88px] sm:w-60 px-2 sm:px-5 py-3 sm:py-4 align-top border-r-2 border-[#3b2678] sticky left-0 z-10 bg-inherit';
           th.innerHTML = `
-            <div class="flex items-start gap-2.5">
-              <span class="text-xl leading-none mt-0.5">${category.icon}</span>
-              <div>
-                <div class="text-sm font-bold text-purple-100 leading-snug">${escapeHtml(category.label)}</div>
-                <div class="text-[11px] text-purple-300/60 font-medium mt-0.5">Categoria #${rowIdx + 1}</div>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-1 sm:gap-2.5 text-center sm:text-left">
+              <span class="text-lg sm:text-xl leading-none mt-0.5">${category.icon}</span>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-sm font-bold text-purple-100 leading-tight sm:leading-snug break-words">
+                  <span class="sm:hidden">${escapeHtml(category.shortLabel)}</span>
+                  <span class="hidden sm:inline">${escapeHtml(category.label)}</span>
+                </div>
+                <div class="hidden sm:block text-[11px] text-purple-300/60 font-medium mt-0.5">Categoria #${rowIdx + 1}</div>
               </div>
             </div>
           `;
@@ -1004,7 +1010,7 @@
             const ageBonus = getAgeBonus(cell.age);
 
             const td = document.createElement('td');
-            td.className = 'p-3.5 align-top border-r-2 border-[#3b2678] last:border-r-0';
+            td.className = 'p-2 sm:p-3.5 align-top border-r-2 border-[#3b2678] last:border-r-0';
 
             const cardCls = isWin
               ? 'bg-emerald-950/35 border-emerald-500/60 ring-1 ring-emerald-400/30'
@@ -1019,26 +1025,26 @@
                 : 'bg-[#1b1438] text-purple-200 border border-purple-700/40';
 
             td.innerHTML = `
-              <div class="rounded-xl border p-3.5 flex flex-col gap-2.5 ${cardCls}" style="border-top: 3px solid ${escapeAttr(player.colorHex)}">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full ${badgeCls}">
+              <div class="rounded-xl border p-2.5 sm:p-3.5 flex flex-col gap-2 sm:gap-2.5 ${cardCls}" style="border-top: 3px solid ${escapeAttr(player.colorHex)}">
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full ${badgeCls}">
                       ${isWin ? '🏆' : isLost ? '❌' : '○'} ${formatPoints(pts)} pt
                     </span>
-                    ${isCaptain ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950">©️ CAP</span>` : ''}
-                    ${cell.swaps > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950 text-amber-200 border border-amber-500/40">-${cell.swaps}</span>` : ''}
+                    ${isCaptain ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-yellow-400 text-slate-950">©️ CAP</span>` : ''}
+                    ${cell.swaps > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-950 text-amber-200 border border-amber-500/40">-${cell.swaps}</span>` : ''}
                   </div>
                   <button
                     type="button"
                     data-action="open-modal"
                     data-key="${key}"
-                    class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#1b1438] text-purple-200 border-purple-500/50 hover:bg-[#261b4d] transition cursor-pointer shrink-0"
+                    class="text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-lg border bg-[#1b1438] text-purple-200 border-purple-500/50 hover:bg-[#261b4d] transition cursor-pointer shrink-0"
                   >
                     Dettagli
                   </button>
                 </div>
 
-                <label class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-[11px] cursor-pointer ${
+                <label class="flex items-center justify-between px-2 py-1.5 rounded-lg border text-[11px] cursor-pointer ${
                   isCaptain
                     ? 'bg-yellow-950/65 border-yellow-400/70 text-yellow-100 font-bold'
                     : 'bg-[#140f29] border-[#2e2159] text-yellow-200/80'
@@ -1052,25 +1058,25 @@
                       ${isCaptain ? 'checked' : ''}
                       class="accent-yellow-400 cursor-pointer"
                     />
-                    <span>Capitano (se vince)</span>
+                    <span>Capitano</span>
                   </span>
                   <span class="font-extrabold">+3</span>
                 </label>
 
                 <div class="grid grid-cols-12 gap-1.5">
                   <div class="col-span-8">
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Personaggio</label>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-0.5">Personaggio</label>
                     <input
                       type="text"
                       data-key="${key}"
                       data-field="character"
                       value="${escapeAttr(cell.character)}"
-                      placeholder="Nome personaggio"
-                      class="w-full px-2.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                      placeholder="Nome"
+                      class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
                     />
                   </div>
                   <div class="col-span-4">
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Età</label>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-0.5">Età</label>
                     <input
                       type="number"
                       min="0"
@@ -1079,28 +1085,28 @@
                       data-field="age"
                       value="${escapeAttr(cell.age)}"
                       placeholder="Età"
-                      class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                      class="w-full px-1.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
                     />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-12 gap-1.5 items-end">
                   <div class="col-span-7">
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Mese previsto</label>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-0.5">Mese</label>
                     <select
                       data-key="${key}"
                       data-field="month"
-                      class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 focus:outline-none focus:border-purple-400"
+                      class="w-full px-1.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 focus:outline-none focus:border-purple-400"
                     >
                       <option value="">Mese...</option>
                       ${MONTHS.map((m) => `<option value="${m.value}" ${cell.month === m.value ? 'selected' : ''}>${m.label}</option>`).join('')}
                     </select>
                   </div>
                   <div class="col-span-5">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Quad.</span>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-0.5">Quad.</span>
                     <div
                       data-quad-display="${key}"
-                      class="px-2 py-1.5 rounded-lg bg-[#1b1438] border border-[#3b2678] text-[11px] font-bold text-sky-300 text-center truncate"
+                      class="px-1.5 py-1.5 rounded-lg bg-[#1b1438] border border-[#3b2678] text-[10px] sm:text-[11px] font-bold text-sky-300 text-center truncate"
                     >
                       ${quad}
                     </div>
@@ -1108,67 +1114,67 @@
                 </div>
 
                 <div>
-                  <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Causa / Motivo</label>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-0.5">Causa</label>
                   <input
                     type="text"
                     data-key="${key}"
                     data-field="reason"
                     value="${escapeAttr(cell.reason)}"
-                    placeholder="Motivo della vittoria"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                    placeholder="Motivo"
+                    class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
                   />
                 </div>
 
                 <div class="flex items-center justify-between text-[10px] text-violet-300/90 font-semibold px-0.5">
-                  <span>Età (se vince): +${formatPoints(ageBonus)} pt</span>
+                  <span>Età: +${formatPoints(ageBonus)}</span>
                   <span>Cambi: ${cell.swaps}</span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[11px]">
-                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                <div class="grid grid-cols-2 gap-1 pt-0.5 text-[10px] sm:text-[11px]">
+                  <label class="flex items-center gap-1 px-1.5 py-1.5 rounded-lg border cursor-pointer ${
                     isWin ? 'bg-emerald-950/70 border-emerald-500/60 text-emerald-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
                   }">
                     <input type="checkbox" data-toggle="win" data-key="${key}" ${isWin ? 'checked' : ''} class="accent-emerald-400 cursor-pointer" />
-                    <span>Vittoria +3</span>
+                    <span>Morto +3</span>
                   </label>
 
-                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                  <label class="flex items-center gap-1 px-1.5 py-1.5 rounded-lg border cursor-pointer ${
                     cell.bonusQuad && isWin ? 'bg-sky-950 border-sky-400 text-sky-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
                   }">
                     <input type="checkbox" data-toggle="bonusQuad" data-key="${key}" ${cell.bonusQuad && isWin ? 'checked' : ''} class="accent-sky-400 cursor-pointer" />
                     <span>Quad +2</span>
                   </label>
 
-                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                  <label class="flex items-center gap-1 px-1.5 py-1.5 rounded-lg border cursor-pointer ${
                     cell.bonusMonth && isWin ? 'bg-amber-950 border-amber-400 text-amber-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
                   }">
                     <input type="checkbox" data-toggle="bonusMonth" data-key="${key}" ${cell.bonusMonth && isWin ? 'checked' : ''} class="accent-amber-400 cursor-pointer" />
                     <span>Mese +5</span>
                   </label>
 
-                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                  <label class="flex items-center gap-1 px-1.5 py-1.5 rounded-lg border cursor-pointer ${
                     cell.bonusReason && isWin ? 'bg-fuchsia-950 border-fuchsia-400 text-fuchsia-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
                   }">
                     <input type="checkbox" data-toggle="bonusReason" data-key="${key}" ${cell.bonusReason && isWin ? 'checked' : ''} class="accent-fuchsia-400 cursor-pointer" />
                     <span>Causa +5</span>
                   </label>
 
-                  <label class="col-span-2 flex items-center justify-between px-2.5 py-1.5 rounded-lg border cursor-pointer ${
+                  <label class="col-span-2 flex items-center justify-between px-2 py-1.5 rounded-lg border cursor-pointer ${
                     cell.noDisease ? 'bg-teal-950/75 border-teal-400/70 text-teal-100 font-bold' : 'bg-[#140f29] border-[#2e2159] text-teal-200/90'
                   }">
-                    <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-1">
                       <input type="checkbox" data-toggle="noDisease" data-key="${key}" ${cell.noDisease ? 'checked' : ''} class="accent-teal-400 cursor-pointer" />
-                      <span>Nessuna malattia (se vince)</span>
+                      <span>No malattia</span>
                     </span>
                     <span class="font-extrabold">+1</span>
                   </label>
 
-                  <label class="col-span-2 flex items-center justify-between px-2.5 py-1.5 rounded-lg border cursor-pointer ${
+                  <label class="col-span-2 flex items-center justify-between px-2 py-1.5 rounded-lg border cursor-pointer ${
                     isLost ? 'bg-rose-950 border-rose-500 text-rose-100 font-bold' : 'bg-[#1b1438] border-[#3b2678] text-rose-200'
                   }">
-                    <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-1">
                       <input type="checkbox" data-toggle="lost" data-key="${key}" ${isLost ? 'checked' : ''} class="accent-rose-500 cursor-pointer" />
-                      <span>Fine anno non vinto</span>
+                      <span>Non morto</span>
                     </span>
                     <span class="font-extrabold">-2</span>
                   </label>
@@ -1238,7 +1244,7 @@
         document.getElementById('modalQuadText').textContent = `Quadrimestre: ${quad}`;
         document.getElementById('modalMonthText').textContent = `Mese: ${monthLabel}`;
         document.getElementById('modalReasonText').textContent = reasonVal ? `Causa: ${reasonVal}` : 'Causa: —';
-        document.getElementById('modalAgeBonusInfo').textContent = `Bonus età (se vince): +${formatPoints(ageBonus)} pt`;
+        document.getElementById('modalAgeBonusInfo').textContent = `Bonus età (se muore): +${formatPoints(ageBonus)} pt`;
         document.getElementById('modalSwapsInfo').textContent = `Cambi: ${modalSwapsTemp} (-${modalSwapsTemp} pt)`;
 
         const captainCheck = document.getElementById('modalCaptainCheck');
@@ -1282,6 +1288,10 @@
       function bindEvents() {
         const thead = document.getElementById('tototourHead');
         const tbody = document.getElementById('tototourBody');
+
+        window.addEventListener('resize', () => {
+          renderTable();
+        });
 
         document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
           e.preventDefault();
