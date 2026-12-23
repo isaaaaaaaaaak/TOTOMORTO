@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totomorto 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-base: #090714;
+      --bg-card: #140f29;
+      --bg-elevated: #1b1438;
+      --bg-input: #0e0a1f;
+      --border-subtle: #2e2159;
+      --border-strong: #3b2678;
+      --text-main: #f3e8ff;
+      --text-muted: #c4b5fd;
+      --accent-purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: var(--bg-card);
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #4c1d95;
+      border-radius: 9999px;
+      border: 2px solid var(--bg-card);
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+
+    input[type="color"].player-color-picker {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 2px solid rgba(243, 232, 255, 0.35);
+      border-radius: 9999px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    input[type="color"].player-color-picker::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"].player-color-picker::-webkit-color-swatch {
+      border: none;
+      border-radius: 9999px;
+    }
+    input[type="color"].player-color-picker::-moz-color-swatch {
+      border: none;
+      border-radius: 9999px;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.16s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-100">
+
+  <!-- Toast non bloccanti -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- INTESTAZIONE: Card Titolo centrato + Legenda Punteggi in alto a destra -->
+    <header class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+      <div class="xl:col-span-7 bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-6 sm:p-10 flex items-center justify-center text-center min-h-[160px]">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-purple-200">
+          Totomorto 2027
+        </h1>
+      </div>
+
+      <aside class="xl:col-span-5 bg-gradient-to-br from-[#140f29] via-[#1b1438] to-[#2a1354] text-purple-50 rounded-2xl shadow-lg shadow-purple-950/40 p-5 sm:p-6 border border-[#3b2678] flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-purple-300 flex items-center gap-2">
+              <span>📋</span> Legenda Punteggi
+            </h2>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200">
+              Capitano + Plein
+            </span>
+          </div>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">🏅 Morte del personaggio</div>
+                <div class="text-xs text-purple-200/75 leading-snug">Conferma della Morte del personaggio scelto.</div>
+              </div>
+              <span class="font-extrabold text-emerald-300 shrink-0">+3 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">©️ Capitano (se muore)</div>
+                <div class="text-xs text-purple-200/75 leading-snug">1 capitano per giocatore: bonus extra solo se muore.</div>
+              </div>
+              <span class="font-extrabold text-yellow-300 shrink-0">+3 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">🗓️ Quadrimestre esatto</div>
+                <div class="text-xs text-purple-200/75 leading-snug">Muore nel quadrimestre stabilito (gen-apr, mag-ago, set-dic).</div>
+              </div>
+              <span class="font-extrabold text-sky-300 shrink-0">+2 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">🎯 Mese esatto</div>
+                <div class="text-xs text-purple-200/75 leading-snug">Muore esattamente nel mese stabilito dal giocatore.</div>
+              </div>
+              <span class="font-extrabold text-amber-300 shrink-0">+5 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">💡 Motivo / causa esatta</div>
+                <div class="text-xs text-purple-200/75 leading-snug">Indovini la causa o il motivo della morte.</div>
+              </div>
+              <span class="font-extrabold text-fuchsia-300 shrink-0">+5 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">🎂 Fattore età (solo se muore)</div>
+                <div class="text-xs text-purple-200/75 leading-snug">0–50: +2 · 51–65: +1,5 · 65–80: +1 · 80+: +0,5.</div>
+              </div>
+              <span class="font-extrabold text-violet-300 shrink-0">età</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-[#0e0a1f]/75 border border-purple-500/20 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-purple-50 font-semibold">🩺 Nessuna malattia (se muore)</div>
+                <div class="text-xs text-purple-200/75 leading-snug">Se spuntato e il personaggio muore, bonus automatico.</div>
+              </div>
+              <span class="font-extrabold text-teal-300 shrink-0">+1 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-indigo-950/55 border border-indigo-400/35 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-indigo-100 font-semibold">👑 Plein (tutti i personaggi Muoiono)</div>
+                <div class="text-xs text-indigo-200/80 leading-snug">Bonus giocatore se muoiono tutte e 5 le categorie.</div>
+              </div>
+              <span class="font-extrabold text-indigo-300 shrink-0">+5 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-amber-950/45 border border-amber-500/35 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-amber-100 font-semibold">🔄 Cambio in corsa</div>
+                <div class="text-xs text-amber-200/80 leading-snug">Penalità per ogni sostituzione di personaggio.</div>
+              </div>
+              <span class="font-extrabold text-amber-300 shrink-0">-1 pt</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 bg-rose-950/55 border border-rose-500/35 rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-rose-100 font-semibold">❌ Fine anno non morto</div>
+                <div class="text-xs text-rose-200/80 leading-snug">Penalità se a fine 2027 il personaggio non è morto.</div>
+              </div>
+              <span class="font-extrabold text-rose-300 shrink-0">-2 pt</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </header>
+
+    <!-- CLASSIFICA LIVE, GESTIONE GIOCATORI & AZIONI -->
+    <section class="bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-purple-300">
+          Classifica Live
+        </h2>
+        <span id="progressSummary" class="text-xs font-medium text-purple-200/75">
+          0 / 0 Morti · 0 Vivi · 0 cambi
+        </span>
+      </div>
+
+      <div id="leaderboardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#2e2159]">
+        <form id="addPlayerForm" class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+          <input
+            type="text"
+            id="newPlayerInput"
+            maxlength="30"
+            placeholder="Nome nuovo giocatore (es. Luca)..."
+            class="flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl bg-[#0e0a1f] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
+          />
+          <input
+            type="color"
+            id="newPlayerColor"
+            value="#c084fc"
+            title="Scegli colore giocatore"
+            aria-label="Scegli colore giocatore"
+            class="player-color-picker"
+          />
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer"
+          >
+            <span>➕</span> Aggiungi giocatore
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            id="removePlayerSelect"
+            aria-label="Seleziona giocatore da rimuovere"
+            class="px-3 py-2.5 rounded-xl bg-[#0e0a1f] border border-rose-700/60 text-sm text-rose-100 focus:outline-none focus:border-rose-400"
+          ></select>
+          <button
+            type="button"
+            id="removePlayerBtn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-950/85 hover:bg-rose-900 active:scale-[0.99] text-rose-100 text-sm font-semibold border border-rose-700/70 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            <span>➖</span> Rimuovi giocatore
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#2e2159]">
+        <button
+          type="button"
+          id="applyYearEndPenaltyBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-[0.99] text-white text-sm font-semibold transition cursor-pointer"
+        >
+          <span>📉</span> Applica -2 ai non Morti
+        </button>
+
+        <button
+          type="button"
+          id="clearYearEndPenaltyBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b1438] hover:bg-[#261b4d] active:scale-[0.99] text-purple-100 text-sm font-semibold border border-[#3b2678] transition cursor-pointer"
+        >
+          <span>↩️</span> Rimuovi penalità
+        </button>
+
+        <button
+          type="button"
+          id="resetBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/85 active:scale-[0.99] text-rose-200 text-sm font-semibold border border-rose-700/60 transition cursor-pointer"
+        >
+          <span>🗑️</span> Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- TABELLA PRINCIPALE TOTOTOUR -->
+    <section class="bg-[#140f29] rounded-2xl border border-[#2e2159] shadow-lg shadow-purple-950/30 overflow-hidden">
+      <div class="table-scroll overflow-x-auto">
+        <table id="tototourTable" class="w-full min-w-[780px] border-collapse text-left">
+          <thead id="tototourHead"></thead>
+          <tbody id="tototourBody" class="divide-y divide-[#2e2159]"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE DETTAGLI CASELLA -->
+  <div
+    id="bonusModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090714]/80 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-[#140f29] rounded-2xl border border-[#3b2678] shadow-2xl max-w-lg w-full p-6 animate-pop text-purple-50 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/50 mb-1.5">
+            Giocatore · Categoria
+          </span>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-purple-100">
+            Dettagli Casella
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-[#261b4d] transition cursor-pointer"
+          aria-label="Chiudi modale"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-4 bg-[#0e0a1f] border border-[#2e2159] rounded-xl p-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-8">
+            <label for="modalCharInput" class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+              Personaggio
+            </label>
+            <input
+              type="text"
+              id="modalCharInput"
+              placeholder="Nome personaggio"
+              class="w-full px-3 py-2 rounded-lg bg-[#140f29] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
+            />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label for="modalAgeInput" class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+              Età
+            </label>
+            <input
+              type="number"
+              min="0"
+              max="130"
+              id="modalAgeInput"
+              placeholder="Es. 54"
+              class="w-full px-3 py-2 rounded-lg bg-[#140f29] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="modalMonthSelect" class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+              Mese previsto
+            </label>
+            <select
+              id="modalMonthSelect"
+              class="w-full px-3 py-2 rounded-lg bg-[#140f29] border border-[#3b2678] text-sm text-purple-50 focus:outline-none focus:border-purple-400"
+            >
+              <option value="">Seleziona mese...</option>
+              <option value="01">Gennaio</option>
+              <option value="02">Febbraio</option>
+              <option value="03">Marzo</option>
+              <option value="04">Aprile</option>
+              <option value="05">Maggio</option>
+              <option value="06">Giugno</option>
+              <option value="07">Luglio</option>
+              <option value="08">Agosto</option>
+              <option value="09">Settembre</option>
+              <option value="10">Ottobre</option>
+              <option value="11">Novembre</option>
+              <option value="12">Dicembre</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+              Quadrimestre
+            </span>
+            <div id="modalQuadPreview" class="px-3 py-2 rounded-lg bg-[#1b1438] border border-[#3b2678] text-sm font-bold text-sky-300">
+              —
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="modalReasonInput" class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+            Causa / Motivo
+          </label>
+          <input
+            type="text"
+            id="modalReasonInput"
+            placeholder="Motivo della vittoria"
+            class="w-full px-3 py-2 rounded-lg bg-[#140f29] border border-[#3b2678] text-sm text-purple-50 placeholder-purple-300/40 focus:outline-none focus:border-purple-400"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+          <span id="modalAgeBonusInfo" class="text-violet-300 font-semibold">
+            Bonus età (se muore): 0 pt
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="modalSwapsInfo" class="text-amber-300 font-semibold">
+              Cambi: 0 (-0 pt)
+            </span>
+            <button
+              type="button"
+              id="resetSwapsBtn"
+              class="px-2 py-0.5 rounded bg-[#1b1438] border border-amber-500/40 text-amber-200 hover:bg-amber-950/60 transition cursor-pointer"
+            >
+              Azzera cambi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 mb-5">
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-yellow-500/40 bg-yellow-950/25 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalCaptainCheck" class="w-5 h-5 accent-yellow-400 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-yellow-100">Capitano del giocatore</div>
+              <div class="text-xs text-yellow-200/75">1 per giocatore · +3 pt extra solo se muore</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-yellow-300">+3 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#2e2159] bg-[#0e0a1f] cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalWinCheck" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer" />
+            <span class="text-sm font-bold text-purple-50">Morte personaggio</span>
+          </div>
+          <span class="text-sm font-extrabold text-emerald-300">+3 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#2e2159] bg-[#1b1438]/70 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalQuadCheck" class="w-5 h-5 accent-sky-400 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-purple-50">Quadrimestre</div>
+              <div id="modalQuadText" class="text-xs text-purple-300/70">Quadrimestre: —</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-sky-300">+2 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#2e2159] bg-[#1b1438]/70 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalMonthCheck" class="w-5 h-5 accent-amber-400 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-purple-50">Mese</div>
+              <div id="modalMonthText" class="text-xs text-purple-300/70">Mese: —</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-amber-300">+5 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#2e2159] bg-[#1b1438]/70 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalReasonCheck" class="w-5 h-5 accent-fuchsia-400 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-purple-50">Causa / motivo</div>
+              <div id="modalReasonText" class="text-xs text-purple-300/70 truncate max-w-[220px]">Causa: —</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-fuchsia-300">+5 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-teal-500/35 bg-teal-950/30 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalNoDiseaseCheck" class="w-5 h-5 accent-teal-400 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-teal-100">Nessuna malattia</div>
+              <div class="text-xs text-teal-200/75">Bonus automatico se il personaggio muore</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-teal-300">+1 pt</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-rose-500/40 bg-rose-950/35 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="modalLostCheck" class="w-5 h-5 accent-rose-500 rounded cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold text-rose-100">Fine anno non morto</div>
+              <div class="text-xs text-rose-300/80">Penalità -2 pt (esclude la Morte)</div>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-rose-300">-2 pt</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between bg-[#090714] border border-[#2e2159] rounded-xl px-4 py-3 mb-5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Totale casella</span>
+        <span id="modalTotalPoints" class="text-xl font-black text-emerald-300">0 pt</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          type="button"
+          id="clearCellModalBtn"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-950/75 hover:bg-rose-900/85 text-rose-200 border border-rose-700/60 transition cursor-pointer"
+        >
+          Cancella casella
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="cancelModalBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#261b4d] transition cursor-pointer"
+          >
+            Annulla
+          </button>
+          <button
+            type="button"
+            id="saveModalBtn"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer"
+          >
+            Salva
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA RESET -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090714]/80 p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-[#140f29] rounded-2xl border border-[#3b2678] shadow-2xl max-w-sm w-full p-6 animate-pop text-purple-50">
+      <div class="w-11 h-11 rounded-full bg-rose-950 border border-rose-700/60 text-rose-300 flex items-center justify-center text-xl mb-3">
+        ⚠️
+      </div>
+      <h3 class="text-lg font-extrabold text-purple-100">Resettare tutto il Totomorto?</h3>
+      <p class="text-sm text-purple-200/75 mt-1.5 leading-relaxed">
+        Verranno cancellati tutti i personaggi, le età, i mesi, i motivi, i cambi, le penalità e i punteggi (i giocatori e i loro colori restano).
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-5">
+        <button
+          type="button"
+          id="cancelResetBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#261b4d] transition cursor-pointer"
+        >
+          Annulla
+        </button>
+        <button
+          type="button"
+          id="confirmResetBtn"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer"
+        >
+          Sì, resetta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tototour_2027_dynamic_v3';
+
+      const DEFAULT_COLORS = [
+        '#c084fc',
+        '#34d399',
+        '#fbbf24',
+        '#38bdf8',
+        '#e879f9',
+        '#fb7185',
+        '#2dd4bf',
+        '#818cf8'
+      ];
+
+      const CATEGORIES = [
+        { id: 'spettacolo', label: 'Personaggi dello Spettacolo', icon: '🎬' },
+        { id: 'sportivi',   label: 'Sportivi',                    icon: '🏅' },
+        { id: 'politici',   label: 'Politici',                    icon: '🏛️' },
+        { id: 'cantanti',   label: 'Cantanti/Musicisti',          icon: '🎤' },
+        { id: 'extra',      label: 'Extra',                       icon: '✨' }
+      ];
+
+      const MONTHS = [
+        { value: '01', label: 'Gennaio',   quad: 'Gen-Apr' },
+        { value: '02', label: 'Febbraio',  quad: 'Gen-Apr' },
+        { value: '03', label: 'Marzo',     quad: 'Gen-Apr' },
+        { value: '04', label: 'Aprile',    quad: 'Gen-Apr' },
+        { value: '05', label: 'Maggio',    quad: 'Mag-Ago' },
+        { value: '06', label: 'Giugno',    quad: 'Mag-Ago' },
+        { value: '07', label: 'Luglio',    quad: 'Mag-Ago' },
+        { value: '08', label: 'Agosto',    quad: 'Mag-Ago' },
+        { value: '09', label: 'Settembre', quad: 'Set-Dic' },
+        { value: '10', label: 'Ottobre',   quad: 'Set-Dic' },
+        { value: '11', label: 'Novembre',  quad: 'Set-Dic' },
+        { value: '12', label: 'Dicembre',  quad: 'Set-Dic' }
+      ];
+
+      const POINTS = {
+        win: 3,
+        captainWin: 3,
+        quad: 2,
+        month: 5,
+        reason: 5,
+        noDisease: 1,
+        fullSweep: 5,
+        swap: -1,
+        lost: -2
+      };
+
+      let state = createDefaultState();
+      let activeModalKey = null;
+      let modalSwapsTemp = 0;
+
+      function makeKey(playerId, categoryId) {
+        return `${playerId}__${categoryId}`;
+      }
+
+      function normalizeHex(hex, fallback) {
+        if (typeof hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(hex.trim())) {
+          return hex.trim().toLowerCase();
+        }
+        return fallback;
+      }
+
+      function createEmptyCell() {
+        return {
+          character: '',
+          age: '',
+          month: '',
+          reason: '',
+          status: 'pending',
+          bonusQuad: false,
+          bonusMonth: false,
+          bonusReason: false,
+          noDisease: false,
+          swaps: 0
+        };
+      }
+
+      function createDefaultState() {
+        const players = [
+          { id: 'p_1', name: 'Giocatore 1', colorHex: DEFAULT_COLORS[0], captainCategoryId: '' },
+          { id: 'p_2', name: 'Giocatore 2', colorHex: DEFAULT_COLORS[1], captainCategoryId: '' },
+          { id: 'p_3', name: 'Giocatore 3', colorHex: DEFAULT_COLORS[2], captainCategoryId: '' }
+        ];
+        const cells = {};
+        for (const p of players) {
+          for (const c of CATEGORIES) {
+            cells[makeKey(p.id, c.id)] = createEmptyCell();
+          }
+        }
+        return { year: 2027, nextPlayerNum: 4, players, cells };
+      }
+
+      function getQuadFromMonth(monthVal) {
+        const found = MONTHS.find((m) => m.value === monthVal);
+        return found ? found.quad : '—';
+      }
+
+      function getMonthLabel(monthVal) {
+        const found = MONTHS.find((m) => m.value === monthVal);
+        return found ? found.label : '—';
+      }
+
+      function getAgeBonus(ageVal) {
+        if (ageVal === '' || ageVal === null || ageVal === undefined) return 0;
+        const age = Number(ageVal);
+        if (Number.isNaN(age) || age < 0) return 0;
+        if (age <= 50) return 2;
+        if (age <= 65) return 1.5;
+        if (age <= 80) return 1;
+        return 0.5;
+      }
+
+      function formatPoints(num) {
+        const rounded = Math.round(num * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace('.', ',');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const cls =
+          type === 'success'
+            ? 'bg-emerald-950 text-emerald-100 border-emerald-600'
+            : type === 'error'
+              ? 'bg-rose-950 text-rose-100 border-rose-600'
+              : 'bg-[#1b1438] text-purple-100 border-purple-500';
+        toast.className = `pointer-events-auto border px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium animate-pop ${cls}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2400);
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.players) || parsed.players.length === 0) return;
+
+          const validCatIds = new Set(CATEGORIES.map((c) => c.id));
+          const players = parsed.players.map((p, i) => ({
+            id: typeof p.id === 'string' && p.id ? p.id : `p_${i + 1}`,
+            name: typeof p.name === 'string' && p.name.trim() ? p.name.trim() : `Giocatore ${i + 1}`,
+            colorHex: normalizeHex(p.colorHex, DEFAULT_COLORS[i % DEFAULT_COLORS.length]),
+            captainCategoryId:
+              typeof p.captainCategoryId === 'string' && validCatIds.has(p.captainCategoryId)
+                ? p.captainCategoryId
+                : ''
+          }));
+
+          const cells = {};
+          for (const p of players) {
+            for (const c of CATEGORIES) {
+              const key = makeKey(p.id, c.id);
+              const item = parsed.cells && parsed.cells[key];
+              if (!item || typeof item !== 'object') {
+                cells[key] = createEmptyCell();
+                continue;
+              }
+              const status =
+                item.status === 'win' || item.status === 'lost' || item.status === 'pending'
+                  ? item.status
+                  : 'pending';
+              const isWin = status === 'win';
+              const swaps = Number.isFinite(Number(item.swaps)) ? Math.max(0, Math.floor(Number(item.swaps))) : 0;
+              cells[key] = {
+                character: typeof item.character === 'string' ? item.character : '',
+                age: item.age === '' || item.age === null || item.age === undefined ? '' : String(item.age),
+                month: typeof item.month === 'string' ? item.month : '',
+                reason: typeof item.reason === 'string' ? item.reason : '',
+                status,
+                bonusQuad: isWin && Boolean(item.bonusQuad),
+                bonusMonth: isWin && Boolean(item.bonusMonth),
+                bonusReason: isWin && Boolean(item.bonusReason),
+                noDisease: Boolean(item.noDisease),
+                swaps
+              };
+            }
+          }
+
+          state = {
+            year: 2027,
+            nextPlayerNum: Number.isFinite(Number(parsed.nextPlayerNum))
+              ? Math.max(players.length + 1, Number(parsed.nextPlayerNum))
+              : players.length + 1,
+            players,
+            cells
+          };
+        } catch (err) {
+          console.error('Errore lettura localStorage:', err);
+          state = createDefaultState();
+        }
+      }
+
+      function saveToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Errore salvataggio localStorage:', err);
+          showToast('Impossibile salvare in locale.', 'error');
+        }
+      }
+
+      function syncRemovePlayerControls() {
+        const select = document.getElementById('removePlayerSelect');
+        const btn = document.getElementById('removePlayerBtn');
+        if (!select || !btn) return;
+
+        const prevSelected = select.value;
+        select.innerHTML = state.players
+          .map((p) => `<option value="${escapeAttr(p.id)}">${escapeHtml(p.name)}</option>`)
+          .join('');
+
+        if (state.players.some((p) => p.id === prevSelected)) {
+          select.value = prevSelected;
+        }
+
+        const disabled = state.players.length <= 1;
+        select.disabled = disabled;
+        btn.disabled = disabled;
+      }
+
+      function removePlayerById(id) {
+        if (state.players.length <= 1) {
+          showToast('Deve restare almeno 1 giocatore.', 'error');
+          return;
+        }
+        const player = state.players.find((p) => p.id === id);
+        if (!player) return;
+
+        const ok = window.confirm(`Vuoi davvero rimuovere "${player.name}" e tutte le sue caselle?`);
+        if (!ok) return;
+
+        state.players = state.players.filter((p) => p.id !== id);
+        for (const c of CATEGORIES) {
+          delete state.cells[makeKey(id, c.id)];
+        }
+        saveToStorage();
+        renderTable();
+        updateLeaderboard();
+        syncRemovePlayerControls();
+        showToast(`Rimosso ${player.name}.`, 'info');
+      }
+
+      function calculateCellPoints(player, categoryId, cell) {
+        if (!cell) return 0;
+        let pts = 0;
+        const isCaptain = player && player.captainCategoryId === categoryId;
+
+        if (cell.status === 'lost') {
+          pts += POINTS.lost;
+        } else if (cell.status === 'win') {
+          pts += POINTS.win;
+          if (isCaptain) pts += POINTS.captainWin;
+          if (cell.bonusQuad) pts += POINTS.quad;
+          if (cell.bonusMonth) pts += POINTS.month;
+          if (cell.bonusReason) pts += POINTS.reason;
+          if (cell.noDisease) pts += POINTS.noDisease;
+          pts += getAgeBonus(cell.age);
+        }
+
+        const swaps = Number(cell.swaps) || 0;
+        pts += swaps * POINTS.swap;
+        return Math.round(pts * 10) / 10;
+      }
+
+      function calculatePlayerScore(player) {
+        let total = 0;
+        let wins = 0;
+        let losses = 0;
+        let swaps = 0;
+        for (const c of CATEGORIES) {
+          const cell = state.cells[makeKey(player.id, c.id)];
+          if (!cell) continue;
+          if (cell.status === 'win') wins += 1;
+          if (cell.status === 'lost') losses += 1;
+          swaps += Number(cell.swaps) || 0;
+          total += calculateCellPoints(player, c.id, cell);
+        }
+        const fullSweep = wins === CATEGORIES.length;
+        if (fullSweep) total += POINTS.fullSweep;
+        return { total: Math.round(total * 10) / 10, wins, losses, swaps, fullSweep };
+      }
+
+      function updateLeaderboard() {
+        const results = state.players.map((p) => ({
+          ...p,
+          ...calculatePlayerScore(p)
+        }));
+
+        const maxScore = results.length ? Math.max(...results.map((r) => r.total)) : 0;
+        const totalWins = results.reduce((acc, r) => acc + r.wins, 0);
+        const totalLosses = results.reduce((acc, r) => acc + r.losses, 0);
+        const totalSwaps = results.reduce((acc, r) => acc + r.swaps, 0);
+        const totalSlots = state.players.length * CATEGORIES.length;
+
+        document.getElementById('progressSummary').textContent =
+          `${totalWins} / ${totalSlots} vittorie · ${totalLosses} non vinti · ${totalSwaps} cambi`;
+
+        const grid = document.getElementById('leaderboardGrid');
+        grid.innerHTML = '';
+
+        const sorted = [...results].sort((a, b) => b.total - a.total || b.wins - a.wins);
+
+        sorted.forEach((player, idx) => {
+          const isLeader = player.total > 0 && player.total === maxScore;
+          const rankLabel = isLeader ? '👑' : `${idx + 1}°`;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 flex items-center justify-between gap-3 ${
+            isLeader
+              ? 'bg-gradient-to-r from-purple-900/75 to-fuchsia-950/75 ring-2 ring-purple-400/30'
+              : 'bg-[#0e0a1f]'
+          }`;
+          card.style.borderColor = isLeader ? player.colorHex : `${player.colorHex}66`;
+
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-lg shrink-0">${rankLabel}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background-color:${escapeAttr(player.colorHex)}"></span>
+                  <span class="font-extrabold text-purple-50 truncate">${escapeHtml(player.name)}</span>
+                </div>
+                <div class="text-[11px] text-purple-300/70 font-medium">
+                  ${player.wins}/${CATEGORIES.length} vittorie · ${player.losses} -2 · ${player.swaps} cambi${player.fullSweep ? ' · +5 PLEIN' : ''}
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xl font-black ${player.total < 0 ? 'text-rose-300' : 'text-purple-100'}">${formatPoints(player.total)}</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300/60">punti</div>
+            </div>
+          `;
+          grid.appendChild(card);
+
+          const headerScore = document.getElementById(`headerScore-${player.id}`);
+          if (headerScore) {
+            headerScore.textContent = `${formatPoints(player.total)} pt${player.fullSweep ? ' · PLEIN +5' : ''}`;
+          }
+        });
+      }
+
+      function renderTable() {
+        const thead = document.getElementById('tototourHead');
+        const tbody = document.getElementById('tototourBody');
+        const table = document.getElementById('tototourTable');
+
+        table.style.minWidth = `${240 + state.players.length * 290}px`;
+
+        const headRow = document.createElement('tr');
+        headRow.className = 'bg-[#1b1438] border-b-2 border-[#3b2678]';
+
+        const catTh = document.createElement('th');
+        catTh.className = 'w-60 px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-purple-300 border-r-2 border-[#3b2678] sticky left-0 bg-[#1b1438] z-20';
+        catTh.textContent = 'Categorie';
+        headRow.appendChild(catTh);
+
+        state.players.forEach((player) => {
+          const scoreInfo = calculatePlayerScore(player);
+          const th = document.createElement('th');
+          th.className = 'px-4 py-3.5 text-center border-r-2 border-[#3b2678] last:border-r-0 min-w-[280px]';
+          th.style.boxShadow = `inset 0 4px 0 0 ${player.colorHex}`;
+
+          th.innerHTML = `
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex items-center gap-1.5 w-full max-w-[255px]">
+                <input
+                  type="color"
+                  data-player-color-id="${player.id}"
+                  value="${escapeAttr(player.colorHex)}"
+                  title="Cambia colore giocatore"
+                  aria-label="Cambia colore giocatore"
+                  class="player-color-picker"
+                />
+                <input
+                  type="text"
+                  data-player-name-id="${player.id}"
+                  value="${escapeAttr(player.name)}"
+                  placeholder="Nome partecipante"
+                  aria-label="Nome partecipante"
+                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#0e0a1f] border border-[#3b2678] text-sm font-extrabold text-purple-50 text-center focus:outline-none focus:border-purple-400"
+                />
+                ${
+                  state.players.length > 1
+                    ? `<button
+                        type="button"
+                        data-remove-player-id="${player.id}"
+                        title="Rimuovi giocatore"
+                        aria-label="Rimuovi giocatore"
+                        class="px-2 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-700/60 text-xs font-bold transition cursor-pointer"
+                      >✕</button>`
+                    : ''
+                }
+              </div>
+              <span
+                id="headerScore-${player.id}"
+                class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-200 border"
+                style="border-color:${escapeAttr(player.colorHex)}88"
+              >
+                ${formatPoints(scoreInfo.total)} pt${scoreInfo.fullSweep ? ' · PLEIN +5' : ''}
+              </span>
+            </div>
+          `;
+          headRow.appendChild(th);
+        });
+
+        thead.innerHTML = '';
+        thead.appendChild(headRow);
+
+        tbody.innerHTML = '';
+
+        CATEGORIES.forEach((category, rowIdx) => {
+          const tr = document.createElement('tr');
+          tr.className = rowIdx % 2 === 0 ? 'bg-[#140f29]' : 'bg-[#181230]';
+
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.className = 'px-5 py-4 align-top border-r-2 border-[#3b2678] sticky left-0 z-10 bg-inherit';
+          th.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              <span class="text-xl leading-none mt-0.5">${category.icon}</span>
+              <div>
+                <div class="text-sm font-bold text-purple-100 leading-snug">${escapeHtml(category.label)}</div>
+                <div class="text-[11px] text-purple-300/60 font-medium mt-0.5">Categoria #${rowIdx + 1}</div>
+              </div>
+            </div>
+          `;
+          tr.appendChild(th);
+
+          state.players.forEach((player) => {
+            const key = makeKey(player.id, category.id);
+            if (!state.cells[key]) state.cells[key] = createEmptyCell();
+            const cell = state.cells[key];
+            const isWin = cell.status === 'win';
+            const isLost = cell.status === 'lost';
+            const isCaptain = player.captainCategoryId === category.id;
+            const pts = calculateCellPoints(player, category.id, cell);
+            const quad = getQuadFromMonth(cell.month);
+            const ageBonus = getAgeBonus(cell.age);
+
+            const td = document.createElement('td');
+            td.className = 'p-3.5 align-top border-r-2 border-[#3b2678] last:border-r-0';
+
+            const cardCls = isWin
+              ? 'bg-emerald-950/35 border-emerald-500/60 ring-1 ring-emerald-400/30'
+              : isLost
+                ? 'bg-rose-950/35 border-rose-500/60 ring-1 ring-rose-400/30'
+                : 'bg-[#0e0a1f] border-[#2e2159]';
+
+            const badgeCls = isWin
+              ? 'bg-emerald-500 text-slate-950'
+              : isLost
+                ? 'bg-rose-500 text-white'
+                : 'bg-[#1b1438] text-purple-200 border border-purple-700/40';
+
+            td.innerHTML = `
+              <div class="rounded-xl border p-3.5 flex flex-col gap-2.5 ${cardCls}" style="border-top: 3px solid ${escapeAttr(player.colorHex)}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full ${badgeCls}">
+                      ${isWin ? '🏆' : isLost ? '❌' : '○'} ${formatPoints(pts)} pt
+                    </span>
+                    ${isCaptain ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950">©️ CAP</span>` : ''}
+                    ${cell.swaps > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950 text-amber-200 border border-amber-500/40">-${cell.swaps}</span>` : ''}
+                  </div>
+                  <button
+                    type="button"
+                    data-action="open-modal"
+                    data-key="${key}"
+                    class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#1b1438] text-purple-200 border-purple-500/50 hover:bg-[#261b4d] transition cursor-pointer shrink-0"
+                  >
+                    Dettagli
+                  </button>
+                </div>
+
+                <label class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-[11px] cursor-pointer ${
+                  isCaptain
+                    ? 'bg-yellow-950/65 border-yellow-400/70 text-yellow-100 font-bold'
+                    : 'bg-[#140f29] border-[#2e2159] text-yellow-200/80'
+                }">
+                  <span class="flex items-center gap-1.5">
+                    <input
+                      type="radio"
+                      name="captain_${player.id}"
+                      data-captain-player="${player.id}"
+                      data-captain-category="${category.id}"
+                      ${isCaptain ? 'checked' : ''}
+                      class="accent-yellow-400 cursor-pointer"
+                    />
+                    <span>Capitano (se vince)</span>
+                  </span>
+                  <span class="font-extrabold">+3</span>
+                </label>
+
+                <div class="grid grid-cols-12 gap-1.5">
+                  <div class="col-span-8">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Personaggio</label>
+                    <input
+                      type="text"
+                      data-key="${key}"
+                      data-field="character"
+                      value="${escapeAttr(cell.character)}"
+                      placeholder="Nome personaggio"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                    />
+                  </div>
+                  <div class="col-span-4">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Età</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="130"
+                      data-key="${key}"
+                      data-field="age"
+                      value="${escapeAttr(cell.age)}"
+                      placeholder="Età"
+                      class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1.5 items-end">
+                  <div class="col-span-7">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Mese previsto</label>
+                    <select
+                      data-key="${key}"
+                      data-field="month"
+                      class="w-full px-2 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 focus:outline-none focus:border-purple-400"
+                    >
+                      <option value="">Mese...</option>
+                      ${MONTHS.map((m) => `<option value="${m.value}" ${cell.month === m.value ? 'selected' : ''}>${m.label}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="col-span-5">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Quad.</span>
+                    <div
+                      data-quad-display="${key}"
+                      class="px-2 py-1.5 rounded-lg bg-[#1b1438] border border-[#3b2678] text-[11px] font-bold text-sky-300 text-center truncate"
+                    >
+                      ${quad}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-purple-300/80 mb-1">Causa / Motivo</label>
+                  <input
+                    type="text"
+                    data-key="${key}"
+                    data-field="reason"
+                    value="${escapeAttr(cell.reason)}"
+                    placeholder="Motivo della vittoria"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#140f29] border border-[#2e2159] text-xs text-purple-50 placeholder-purple-300/35 focus:outline-none focus:border-purple-400"
+                  />
+                </div>
+
+                <div class="flex items-center justify-between text-[10px] text-violet-300/90 font-semibold px-0.5">
+                  <span>Età (se vince): +${formatPoints(ageBonus)} pt</span>
+                  <span>Cambi: ${cell.swaps}</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[11px]">
+                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                    isWin ? 'bg-emerald-950/70 border-emerald-500/60 text-emerald-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
+                  }">
+                    <input type="checkbox" data-toggle="win" data-key="${key}" ${isWin ? 'checked' : ''} class="accent-emerald-400 cursor-pointer" />
+                    <span>Vittoria +3</span>
+                  </label>
+
+                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                    cell.bonusQuad && isWin ? 'bg-sky-950 border-sky-400 text-sky-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
+                  }">
+                    <input type="checkbox" data-toggle="bonusQuad" data-key="${key}" ${cell.bonusQuad && isWin ? 'checked' : ''} class="accent-sky-400 cursor-pointer" />
+                    <span>Quad +2</span>
+                  </label>
+
+                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                    cell.bonusMonth && isWin ? 'bg-amber-950 border-amber-400 text-amber-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
+                  }">
+                    <input type="checkbox" data-toggle="bonusMonth" data-key="${key}" ${cell.bonusMonth && isWin ? 'checked' : ''} class="accent-amber-400 cursor-pointer" />
+                    <span>Mese +5</span>
+                  </label>
+
+                  <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border cursor-pointer ${
+                    cell.bonusReason && isWin ? 'bg-fuchsia-950 border-fuchsia-400 text-fuchsia-200 font-bold' : 'bg-[#140f29] border-[#2e2159] text-purple-200'
+                  }">
+                    <input type="checkbox" data-toggle="bonusReason" data-key="${key}" ${cell.bonusReason && isWin ? 'checked' : ''} class="accent-fuchsia-400 cursor-pointer" />
+                    <span>Causa +5</span>
+                  </label>
+
+                  <label class="col-span-2 flex items-center justify-between px-2.5 py-1.5 rounded-lg border cursor-pointer ${
+                    cell.noDisease ? 'bg-teal-950/75 border-teal-400/70 text-teal-100 font-bold' : 'bg-[#140f29] border-[#2e2159] text-teal-200/90'
+                  }">
+                    <span class="flex items-center gap-1.5">
+                      <input type="checkbox" data-toggle="noDisease" data-key="${key}" ${cell.noDisease ? 'checked' : ''} class="accent-teal-400 cursor-pointer" />
+                      <span>Nessuna malattia (se vince)</span>
+                    </span>
+                    <span class="font-extrabold">+1</span>
+                  </label>
+
+                  <label class="col-span-2 flex items-center justify-between px-2.5 py-1.5 rounded-lg border cursor-pointer ${
+                    isLost ? 'bg-rose-950 border-rose-500 text-rose-100 font-bold' : 'bg-[#1b1438] border-[#3b2678] text-rose-200'
+                  }">
+                    <span class="flex items-center gap-1.5">
+                      <input type="checkbox" data-toggle="lost" data-key="${key}" ${isLost ? 'checked' : ''} class="accent-rose-500 cursor-pointer" />
+                      <span>Fine anno non vinto</span>
+                    </span>
+                    <span class="font-extrabold">-2</span>
+                  </label>
+                </div>
+              </div>
+            `;
+
+            tr.appendChild(td);
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function openModal(key) {
+        const cell = state.cells[key];
+        if (!cell) return;
+        activeModalKey = key;
+        modalSwapsTemp = Number(cell.swaps) || 0;
+
+        const [playerId, categoryId] = key.split('__');
+        const player = state.players.find((p) => p.id === playerId);
+        const category = CATEGORIES.find((c) => c.id === categoryId);
+
+        document.getElementById('modalBadge').textContent =
+          `${player ? player.name : ''} · ${category ? category.label : ''}`;
+        document.getElementById('modalCharInput').value = cell.character || '';
+        document.getElementById('modalAgeInput').value = cell.age || '';
+        document.getElementById('modalMonthSelect').value = cell.month || '';
+        document.getElementById('modalReasonInput').value = cell.reason || '';
+
+        const isWin = cell.status === 'win';
+        const isLost = cell.status === 'lost';
+        const isCaptain = Boolean(player && player.captainCategoryId === categoryId);
+
+        document.getElementById('modalCaptainCheck').checked = isCaptain;
+        document.getElementById('modalWinCheck').checked = isWin;
+        document.getElementById('modalLostCheck').checked = isLost;
+        document.getElementById('modalQuadCheck').checked = isWin && cell.bonusQuad;
+        document.getElementById('modalMonthCheck').checked = isWin && cell.bonusMonth;
+        document.getElementById('modalReasonCheck').checked = isWin && cell.bonusReason;
+        document.getElementById('modalNoDiseaseCheck').checked = Boolean(cell.noDisease);
+
+        syncModalUI();
+
+        const modal = document.getElementById('bonusModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        activeModalKey = null;
+        const modal = document.getElementById('bonusModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function syncModalUI() {
+        const monthVal = document.getElementById('modalMonthSelect').value;
+        const reasonVal = document.getElementById('modalReasonInput').value.trim();
+        const ageVal = document.getElementById('modalAgeInput').value;
+        const quad = getQuadFromMonth(monthVal);
+        const monthLabel = getMonthLabel(monthVal);
+        const ageBonus = getAgeBonus(ageVal);
+
+        document.getElementById('modalQuadPreview').textContent = quad;
+        document.getElementById('modalQuadText').textContent = `Quadrimestre: ${quad}`;
+        document.getElementById('modalMonthText').textContent = `Mese: ${monthLabel}`;
+        document.getElementById('modalReasonText').textContent = reasonVal ? `Causa: ${reasonVal}` : 'Causa: —';
+        document.getElementById('modalAgeBonusInfo').textContent = `Bonus età (se vince): +${formatPoints(ageBonus)} pt`;
+        document.getElementById('modalSwapsInfo').textContent = `Cambi: ${modalSwapsTemp} (-${modalSwapsTemp} pt)`;
+
+        const captainCheck = document.getElementById('modalCaptainCheck');
+        const winCheck = document.getElementById('modalWinCheck');
+        const lostCheck = document.getElementById('modalLostCheck');
+        const quadCheck = document.getElementById('modalQuadCheck');
+        const monthCheck = document.getElementById('modalMonthCheck');
+        const reasonCheck = document.getElementById('modalReasonCheck');
+        const noDiseaseCheck = document.getElementById('modalNoDiseaseCheck');
+
+        const canBonus = winCheck.checked && !lostCheck.checked;
+        [quadCheck, monthCheck, reasonCheck].forEach((cb) => {
+          cb.disabled = !canBonus;
+          if (!canBonus) cb.checked = false;
+          cb.closest('label').classList.toggle('opacity-50', !canBonus);
+        });
+
+        noDiseaseCheck.disabled = lostCheck.checked;
+        noDiseaseCheck.closest('label').classList.toggle('opacity-50', lostCheck.checked);
+
+        let total = 0;
+        if (lostCheck.checked) {
+          total += POINTS.lost;
+        } else if (winCheck.checked) {
+          total += POINTS.win;
+          if (captainCheck.checked) total += POINTS.captainWin;
+          if (quadCheck.checked) total += POINTS.quad;
+          if (monthCheck.checked) total += POINTS.month;
+          if (reasonCheck.checked) total += POINTS.reason;
+          if (noDiseaseCheck.checked) total += POINTS.noDisease;
+          total += ageBonus;
+        }
+        total += modalSwapsTemp * POINTS.swap;
+        total = Math.round(total * 10) / 10;
+
+        const totalEl = document.getElementById('modalTotalPoints');
+        totalEl.textContent = `${formatPoints(total)} pt`;
+        totalEl.className = `text-xl font-black ${total < 0 ? 'text-rose-400' : 'text-emerald-300'}`;
+      }
+
+      function bindEvents() {
+        const thead = document.getElementById('tototourHead');
+        const tbody = document.getElementById('tototourBody');
+
+        document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('newPlayerInput');
+          const colorInput = document.getElementById('newPlayerColor');
+          const num = state.nextPlayerNum++;
+          const name = input.value.trim() || `Giocatore ${num}`;
+          const colorHex = normalizeHex(
+            colorInput.value,
+            DEFAULT_COLORS[state.players.length % DEFAULT_COLORS.length]
+          );
+          const player = {
+            id: `p_${Date.now()}_${num}`,
+            name,
+            colorHex,
+            captainCategoryId: ''
+          };
+          state.players.push(player);
+          for (const c of CATEGORIES) {
+            state.cells[makeKey(player.id, c.id)] = createEmptyCell();
+          }
+          input.value = '';
+          colorInput.value = DEFAULT_COLORS[state.players.length % DEFAULT_COLORS.length];
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          syncRemovePlayerControls();
+          showToast(`Aggiunto ${name}.`, 'success');
+        });
+
+        document.getElementById('removePlayerBtn').addEventListener('click', () => {
+          const select = document.getElementById('removePlayerSelect');
+          if (!select || !select.value) return;
+          removePlayerById(select.value);
+        });
+
+        thead.addEventListener('input', (e) => {
+          const colorInput = e.target.closest('input[data-player-color-id]');
+          if (!colorInput) return;
+          const id = colorInput.dataset.playerColorId;
+          const player = state.players.find((p) => p.id === id);
+          if (!player) return;
+          player.colorHex = normalizeHex(colorInput.value, player.colorHex);
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+        });
+
+        thead.addEventListener('change', (e) => {
+          const colorInput = e.target.closest('input[data-player-color-id]');
+          if (colorInput) {
+            const id = colorInput.dataset.playerColorId;
+            const player = state.players.find((p) => p.id === id);
+            if (!player) return;
+            player.colorHex = normalizeHex(colorInput.value, player.colorHex);
+            saveToStorage();
+            renderTable();
+            updateLeaderboard();
+            return;
+          }
+
+          const input = e.target.closest('input[data-player-name-id]');
+          if (!input) return;
+          const id = input.dataset.playerNameId;
+          const player = state.players.find((p) => p.id === id);
+          if (!player) return;
+          player.name = input.value.trim() || 'Giocatore';
+          saveToStorage();
+          updateLeaderboard();
+          syncRemovePlayerControls();
+        });
+
+        thead.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-remove-player-id]');
+          if (!btn || state.players.length <= 1) return;
+          removePlayerById(btn.dataset.removePlayerId);
+        });
+
+        tbody.addEventListener('focusin', (e) => {
+          const el = e.target;
+          if (el.dataset && el.dataset.field === 'character' && el.dataset.key) {
+            el.dataset.prevChar = el.value.trim();
+          }
+        });
+
+        tbody.addEventListener('input', (e) => {
+          const el = e.target;
+          const key = el.dataset.key;
+          const field = el.dataset.field;
+          if (!key || !field || !state.cells[key]) return;
+          if (field === 'character') return;
+          state.cells[key][field] = el.value;
+          saveToStorage();
+          if (field === 'age') updateLeaderboard();
+        });
+
+        tbody.addEventListener('change', (e) => {
+          const el = e.target;
+
+          if (el.dataset && el.dataset.captainPlayer && el.dataset.captainCategory) {
+            const player = state.players.find((p) => p.id === el.dataset.captainPlayer);
+            if (!player) return;
+            player.captainCategoryId = el.dataset.captainCategory;
+            saveToStorage();
+            renderTable();
+            updateLeaderboard();
+            showToast(`Capitano aggiornato per ${player.name}.`, 'info');
+            return;
+          }
+
+          const key = el.dataset.key;
+          if (!key || !state.cells[key]) return;
+          const cell = state.cells[key];
+
+          if (el.dataset.field === 'character') {
+            const nextChar = el.value.trim();
+            const prevChar = (el.dataset.prevChar !== undefined ? el.dataset.prevChar : cell.character).trim();
+            if (prevChar && nextChar && prevChar.toLowerCase() !== nextChar.toLowerCase()) {
+              cell.swaps = (Number(cell.swaps) || 0) + 1;
+              showToast('Cambio in corsa registrato (-1 pt).', 'info');
+            }
+            cell.character = nextChar;
+            el.dataset.prevChar = nextChar;
+            saveToStorage();
+            renderTable();
+            updateLeaderboard();
+            return;
+          }
+
+          if (el.dataset.field) {
+            cell[el.dataset.field] = el.value;
+            if (el.dataset.field === 'month') {
+              const quadEl = tbody.querySelector(`[data-quad-display="${key}"]`);
+              if (quadEl) quadEl.textContent = getQuadFromMonth(el.value);
+            }
+            saveToStorage();
+            if (el.dataset.field === 'age') {
+              renderTable();
+              updateLeaderboard();
+            }
+            return;
+          }
+
+          const toggle = el.dataset.toggle;
+          if (!toggle) return;
+
+          if (toggle === 'win') {
+            if (el.checked) {
+              cell.status = 'win';
+            } else {
+              cell.status = 'pending';
+              cell.bonusQuad = false;
+              cell.bonusMonth = false;
+              cell.bonusReason = false;
+            }
+          } else if (toggle === 'lost') {
+            if (el.checked) {
+              cell.status = 'lost';
+              cell.bonusQuad = false;
+              cell.bonusMonth = false;
+              cell.bonusReason = false;
+            } else {
+              cell.status = 'pending';
+            }
+          } else if (toggle === 'noDisease') {
+            cell.noDisease = el.checked;
+          } else if (toggle === 'bonusQuad' || toggle === 'bonusMonth' || toggle === 'bonusReason') {
+            cell[toggle] = el.checked;
+            if (el.checked) {
+              cell.status = 'win';
+            }
+          }
+
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+        });
+
+        tbody.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action="open-modal"]');
+          if (!btn) return;
+          openModal(btn.dataset.key);
+        });
+
+        ['modalMonthSelect', 'modalReasonInput', 'modalAgeInput'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', syncModalUI);
+          document.getElementById(id).addEventListener('change', syncModalUI);
+        });
+
+        document.getElementById('resetSwapsBtn').addEventListener('click', () => {
+          modalSwapsTemp = 0;
+          syncModalUI();
+        });
+
+        document.getElementById('modalWinCheck').addEventListener('change', (e) => {
+          if (e.target.checked) document.getElementById('modalLostCheck').checked = false;
+          syncModalUI();
+        });
+
+        document.getElementById('modalLostCheck').addEventListener('change', (e) => {
+          if (e.target.checked) document.getElementById('modalWinCheck').checked = false;
+          syncModalUI();
+        });
+
+        ['modalCaptainCheck', 'modalQuadCheck', 'modalMonthCheck', 'modalReasonCheck', 'modalNoDiseaseCheck'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', syncModalUI);
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+        document.getElementById('bonusModal').addEventListener('click', (e) => {
+          if (e.target.id === 'bonusModal') closeModal();
+        });
+
+        document.getElementById('clearCellModalBtn').addEventListener('click', () => {
+          if (!activeModalKey || !state.cells[activeModalKey]) return;
+          const [playerId, categoryId] = activeModalKey.split('__');
+          const player = state.players.find((p) => p.id === playerId);
+          if (player && player.captainCategoryId === categoryId) {
+            player.captainCategoryId = '';
+          }
+          state.cells[activeModalKey] = createEmptyCell();
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          closeModal();
+          showToast('Casella cancellata.', 'info');
+        });
+
+        document.getElementById('saveModalBtn').addEventListener('click', () => {
+          if (!activeModalKey || !state.cells[activeModalKey]) return;
+          const [playerId, categoryId] = activeModalKey.split('__');
+          const player = state.players.find((p) => p.id === playerId);
+          const cell = state.cells[activeModalKey];
+          const isLost = document.getElementById('modalLostCheck').checked;
+          const isWin = !isLost && document.getElementById('modalWinCheck').checked;
+          const isCaptain = document.getElementById('modalCaptainCheck').checked;
+
+          if (player) {
+            if (isCaptain) {
+              player.captainCategoryId = categoryId;
+            } else if (player.captainCategoryId === categoryId) {
+              player.captainCategoryId = '';
+            }
+          }
+
+          const prevChar = (cell.character || '').trim();
+          const nextChar = document.getElementById('modalCharInput').value.trim();
+
+          let swaps = modalSwapsTemp;
+          if (prevChar && nextChar && prevChar.toLowerCase() !== nextChar.toLowerCase() && swaps === cell.swaps) {
+            swaps += 1;
+          }
+
+          cell.character = nextChar;
+          cell.age = document.getElementById('modalAgeInput').value.trim();
+          cell.month = document.getElementById('modalMonthSelect').value;
+          cell.reason = document.getElementById('modalReasonInput').value.trim();
+          cell.status = isLost ? 'lost' : isWin ? 'win' : 'pending';
+          cell.bonusQuad = isWin && document.getElementById('modalQuadCheck').checked;
+          cell.bonusMonth = isWin && document.getElementById('modalMonthCheck').checked;
+          cell.bonusReason = isWin && document.getElementById('modalReasonCheck').checked;
+          cell.noDisease = !isLost && document.getElementById('modalNoDiseaseCheck').checked;
+          cell.swaps = Math.max(0, swaps);
+
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          closeModal();
+          showToast('Casella salvata.', 'success');
+        });
+
+        document.getElementById('applyYearEndPenaltyBtn').addEventListener('click', () => {
+          let count = 0;
+          for (const key of Object.keys(state.cells)) {
+            const cell = state.cells[key];
+            if (cell.status === 'pending') {
+              cell.status = 'lost';
+              cell.bonusQuad = false;
+              cell.bonusMonth = false;
+              cell.bonusReason = false;
+              count += 1;
+            }
+          }
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          showToast(count > 0 ? `Penalità -2 applicata a ${count} caselle.` : 'Nessuna casella da penalizzare.', 'info');
+        });
+
+        document.getElementById('clearYearEndPenaltyBtn').addEventListener('click', () => {
+          let count = 0;
+          for (const key of Object.keys(state.cells)) {
+            const cell = state.cells[key];
+            if (cell.status === 'lost') {
+              cell.status = 'pending';
+              count += 1;
+            }
+          }
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          showToast(count > 0 ? `Rimossa penalità da ${count} caselle.` : 'Nessuna penalità attiva.', 'info');
+        });
+
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('resetBtn').addEventListener('click', () => {
+          resetModal.classList.remove('hidden');
+          resetModal.classList.add('flex');
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', () => {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          const keepPlayers = state.players.map((p) => ({ ...p, captainCategoryId: '' }));
+          const nextNum = state.nextPlayerNum;
+          const cells = {};
+          for (const p of keepPlayers) {
+            for (const c of CATEGORIES) {
+              cells[makeKey(p.id, c.id)] = createEmptyCell();
+            }
+          }
+          state = { year: 2027, nextPlayerNum: nextNum, players: keepPlayers, cells };
+          saveToStorage();
+          renderTable();
+          updateLeaderboard();
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+          showToast('Tabellone resettato.', 'info');
+        });
+      }
+
+      loadFromStorage();
+      renderTable();
+      updateLeaderboard();
+      syncRemovePlayerControls();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
